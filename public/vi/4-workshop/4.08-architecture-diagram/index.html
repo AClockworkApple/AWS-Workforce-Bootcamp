@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="description" content="Bilingual AWS migration readiness &amp; feasibility case study for Yori Web App (FCAJ / AWS Study Group)">
+<meta name="author" content="Lê Thái An (GCH230249)">
+
+    <link rel="icon" href="../../../images/favicon.png" type="image/png">
+
+    <title>Sơ đồ kiến trúc &amp; XML draw.io (§7) :: Yori Web App — Case Study chuyển đổi AWS</title>
+
+    
+    <link href="../../../css/nucleus.css?1798779566" rel="stylesheet">
+    <link href="../../../css/fontawesome-all.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/hybrid.css?1798779566" rel="stylesheet">
+    <link href="../../../css/featherlight.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/perfect-scrollbar.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/auto-complete.css?1798779566" rel="stylesheet">
+    <link href="../../../css/atom-one-dark-reasonable.css?1798779566" rel="stylesheet">
+    <link href="../../../css/theme.css?1798779566" rel="stylesheet">
+    <link href="../../../css/hugo-theme.css?1798779566" rel="stylesheet">
+    
+    <link href="../../../css/theme-workshop.css?1798779566" rel="stylesheet">
+    
+    
+
+    <script src="../../../js/jquery-3.3.1.min.js?1798779566"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="../../../vi/4-workshop/4.08-architecture-diagram/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="../../../">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="../../../js/lunr.min.js?1798779566"></script>
+<script type="text/javascript" src="../../../js/auto-complete.js?1798779566"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/vi";
+    
+</script>
+<script type="text/javascript" src="../../../js/search.js?1798779566"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/" title="Nhật ký công việc" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/">
+           <b> 1 </b> Nhật ký công việc
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.01-week1/" title="Nhật ký Tuần 1" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.01-week1/">
+           <b> 1.01 </b> Nhật ký Tuần 1
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.02-week2/" title="Nhật ký Tuần 2" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.02-week2/">
+           <b> 1.02 </b> Nhật ký Tuần 2
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.03-week3/" title="Nhật ký Tuần 3" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.03-week3/">
+           <b> 1.03 </b> Nhật ký Tuần 3
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.04-week4/" title="Nhật ký Tuần 4" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.04-week4/">
+           <b> 1.04 </b> Nhật ký Tuần 4
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.05-week5/" title="Nhật ký Tuần 5" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.05-week5/">
+           <b> 1.05 </b> Nhật ký Tuần 5
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.06-week6/" title="Nhật ký Tuần 6" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.06-week6/">
+           <b> 1.06 </b> Nhật ký Tuần 6
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.07-week7/" title="Nhật ký Tuần 7" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.07-week7/">
+           <b> 1.07 </b> Nhật ký Tuần 7
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.08-week8/" title="Nhật ký Tuần 8" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.08-week8/">
+           <b> 1.08 </b> Nhật ký Tuần 8
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.09-week9/" title="Nhật ký Tuần 9" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.09-week9/">
+           <b> 1.09 </b> Nhật ký Tuần 9
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.10-week10/" title="Nhật ký Tuần 10" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.10-week10/">
+           <b> 1.10 </b> Nhật ký Tuần 10
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.11-week11/" title="Nhật ký Tuần 11" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.11-week11/">
+           <b> 1.11 </b> Nhật ký Tuần 11
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.12-week12/" title="Nhật ký Tuần 12" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.12-week12/">
+           <b> 1.12 </b> Nhật ký Tuần 12
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-proposal/" title="Đề xuất" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/2-proposal/">
+           <b> 2 </b> Đề xuất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-eventparticipated/" title="Sự kiện đã tham gia" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/3-eventparticipated/">
+           <b> 3 </b> Sự kiện đã tham gia
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/" title="Workshop" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/">
+           <b> 4 </b> Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.01-overview/" title="Tổng quan, Yêu cầu, Mục tiêu &amp; Phạm vi (§2.1, §2.2, §2.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.01-overview/">
+           <b> 4.1 </b> Tổng quan, Yêu cầu, Mục tiêu &amp; Phạm vi (§2.1, §2.2, §2.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.02-problem-statement/" title="Phát biểu vấn đề (§1)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.02-problem-statement/">
+           <b> 4.2 </b> Phát biểu vấn đề (§1)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.03-proposed-solution/" title="Giải pháp đề xuất &amp; Kiến trúc mục tiêu (§2.1–§2.4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.03-proposed-solution/">
+           <b> 4.3 </b> Giải pháp đề xuất &amp; Kiến trúc mục tiêu (§2.1–§2.4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.04-workflow-and-runbook/" title="Quy trình đầu-cuối &amp; Runbook chuyển đổi (§3.1–§3.3)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.04-workflow-and-runbook/">
+           <b> 4.4 </b> Quy trình đầu-cuối &amp; Runbook chuyển đổi (§3.1–§3.3)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.05-additional-design/" title="Thiết kế bổ sung: Bảo mật, Giám sát, Mở rộng &amp; Rủi ro (§4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.05-additional-design/">
+           <b> 4.5 </b> Thiết kế bổ sung: Bảo mật, Giám sát, Mở rộng &amp; Rủi ro (§4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.06-aws-service-responsibilities/" title="Trách nhiệm dịch vụ AWS (§5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.06-aws-service-responsibilities/">
+           <b> 4.6 </b> Trách nhiệm dịch vụ AWS (§5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.07-cost-estimation/" title="Ước tính chi phí (§6)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.07-cost-estimation/">
+           <b> 4.7 </b> Ước tính chi phí (§6)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.08-architecture-diagram/" title="Sơ đồ kiến trúc &amp; XML draw.io (§7)" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="../../../vi/4-workshop/4.08-architecture-diagram/">
+           <b> 4.8 </b> Sơ đồ kiến trúc &amp; XML draw.io (§7)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.09-validation-and-cleanup/" title="Checklist validation &amp; Dọn dẹp tài nguyên (§3.4–§3.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.09-validation-and-cleanup/">
+           <b> 4.9 </b> Checklist validation &amp; Dọn dẹp tài nguyên (§3.4–§3.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-self-evaluation/" title="Tự đánh giá" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/5-self-evaluation/">
+           <b> 5 </b> Tự đánh giá
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-sharing-and-feedback/" title="Chia sẻ và Phản hồi" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/6-sharing-and-feedback/">
+           <b> 6 </b> Chia sẻ và Phản hồi
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="/4-workshop/4.08-architecture-diagram/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="/vi/4-workshop/4.08-architecture-diagram/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    <b>Workshop</b> <br>
+    <i>AWS Migration Readiness & Feasibility Assessment: Yori Web App</i> <br>
+</left>
+<left>
+    <br>
+    <b> Last Updated </b> <br>
+    <i><font color=orange>31-12-2026</font></i>
+</left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='../../../vi/'>Báo cáo thực tập — Case Study chuyển đổi AWS cho Yori Web App</a> > <a href='../../../vi/4-workshop/'>Workshop</a> > Sơ đồ kiến trúc & XML draw.io (§7)
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#71-diễn-giải-kiến-trúc">7.1 Diễn giải kiến trúc</a></li>
+        <li><a href="#72-sơ-đồ-kiến-trúc-drawio-đã-render">7.2 Sơ đồ kiến trúc draw.io đã render</a></li>
+        <li><a href="#73-xml-drawio-nguồn-gốc">7.3 XML draw.io (nguồn gốc)</a></li>
+        <li><a href="#74-đoạn-cấu-hìnhtriển-khai-minh-họa">7.4 Đoạn cấu hình/triển khai minh họa</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Sơ đồ kiến trúc &amp; XML draw.io (§7)
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="71-diễn-giải-kiến-trúc">7.1 Diễn giải kiến trúc</h3>
+<p>Kiến trúc mục tiêu giữ Yori Web App đơn giản về vận hành nhưng làm rõ trách nhiệm của từng thành phần hạ tầng. Khách hàng công khai hoặc nhân viên nhà hàng dùng trình duyệt qua HTTPS. Điểm truy cập công khai duy nhất là Nginx trên một EC2 instance tại <code>eu-central-1</code> (Frankfurt), được chọn để gần Deggendorf, Bavaria và phù hợp kỳ vọng lưu trữ dữ liệu tại EU. Nginx phục vụ bản build React SPA và reverse-proxy <code>/api/*</code> cùng <code>/socket.io/*</code> tới tiến trình Node.js/Express trên localhost. Đường đi same-origin này loại bỏ giả định hardcode <code>http://localhost:3001</code> của Socket.IO hiện tại và cho phép nâng cấp WebSocket mà không gặp vấn đề CORS/mixed-content.</p>
+<p>Trong máy chủ EC2, tiến trình Node.js giữ nguyên cấu trúc phân lớp hiện có (routes/controllers/models/utilities), room Socket.IO theo <code>restaurantId</code>, và các job <code>node-cron</code> nhắc lịch/dọn dữ liệu trong cùng tiến trình. PM2 quản lý restart/startup. Ứng dụng đọc secret/cấu hình runtime từ SSM Parameter Store dưới <code>/yori/prod/*</code> và dùng IAM role gắn với EC2 để truy cập least-privilege vào DynamoDB và các tham số SSM cần thiết. Không có AWS access key nào được lưu trong mã nguồn, <code>.env</code>, hay bundle trình duyệt.</p>
+<p>DynamoDB lưu các thực thể nghiệp vụ sau chuyển đổi theo thiết kế single-table <code>yori</code> có GSI cho các access pattern mà controller/model hiện tại sử dụng. CloudWatch nhận log, metric và alarm; AWS Budgets bổ sung giới hạn tài chính ($60/tháng, cảnh báo $30, ngưỡng gắt $48). Thiết kế cố ý loại các dịch vụ không cần thiết cho baseline một địa điểm: không ALB/ASG, không viết lại sang Lambda/ECS, không ElastiCache, và không replication đa vùng.</p>
+<h3 id="72-sơ-đồ-kiến-trúc-drawio-đã-render">7.2 Sơ đồ kiến trúc draw.io đã render</h3>
+<p><img src="../../../images/yori-aws-architecture.png?featherlight=false&amp;width=100pc" alt="Yori Web App - Kiến trúc AWS mục tiêu (eu-central-1)"></p>
+<p>Hình trên được xuất trực tiếp từ mã XML draw.io tại §7.3 bên dưới (có thể import vào diagrams.net / draw.io).</p>
+<h3 id="73-xml-drawio-nguồn-gốc">7.3 XML draw.io (nguồn gốc)</h3>
+<p>Mã XML dưới đây có thể import vào diagrams.net / draw.io (<code>File -&gt; Import from -&gt; Device</code> hoặc dán XML). Đây là nguồn gốc của sơ đồ cần lưu cùng báo cáo.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;mxfile</span> <span style="color:#a6e22e">host=</span><span style="color:#e6db74">&#34;app.diagrams.net&#34;</span> <span style="color:#a6e22e">modified=</span><span style="color:#e6db74">&#34;2026-12-27T00:00:00.000Z&#34;</span> <span style="color:#a6e22e">agent=</span><span style="color:#e6db74">&#34;OpenCode&#34;</span> <span style="color:#a6e22e">version=</span><span style="color:#e6db74">&#34;24.7.17&#34;</span> <span style="color:#a6e22e">type=</span><span style="color:#e6db74">&#34;device&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;diagram</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;yori-aws-arch&#34;</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;Yori AWS Target Architecture&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;mxGraphModel</span> <span style="color:#a6e22e">dx=</span><span style="color:#e6db74">&#34;1422&#34;</span> <span style="color:#a6e22e">dy=</span><span style="color:#e6db74">&#34;794&#34;</span> <span style="color:#a6e22e">grid=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">gridSize=</span><span style="color:#e6db74">&#34;10&#34;</span> <span style="color:#a6e22e">guides=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">tooltips=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">connect=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">arrows=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">fold=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">page=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">pageScale=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">pageWidth=</span><span style="color:#e6db74">&#34;1600&#34;</span> <span style="color:#a6e22e">pageHeight=</span><span style="color:#e6db74">&#34;900&#34;</span> <span style="color:#a6e22e">math=</span><span style="color:#e6db74">&#34;0&#34;</span> <span style="color:#a6e22e">shadow=</span><span style="color:#e6db74">&#34;0&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&lt;root&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;0&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;0&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;title&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Yori Web App - AWS Migration Target Architecture (eu-central-1)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;350&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;900&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;40&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;users&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Users / Người dùng&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;40&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;120&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;220&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;260&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;customer&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Public customer&amp;#xa;Khách hàng&amp;#xa;(Browser / mobile web)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;users&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;50&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;180&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;70&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;staff&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Restaurant staff&amp;#xa;Owner / Manager / Staff&amp;#xa;(Admin panel browser)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;users&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;150&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;180&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;70&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;internet&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Internet&amp;#xa;HTTPS / WSS&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;320&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;190&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;170&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;120&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;aws&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;AWS Cloud - eu-central-1 (Frankfurt)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#FF9900;fontStyle=1;startSize=30;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;540&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;90&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;1010&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;620&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;vpc&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;VPC / Public subnet (single-AZ baseline)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F9FF;strokeColor=#147EBA;dashed=1;fontStyle=1;startSize=28;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;30&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;50&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;520&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;360&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;sg&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Security Group: 80/443 public, 22 restricted; app port 3001 localhost only&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;vpc&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;40&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;480&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;35&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;ec2&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;EC2 (t3.medium, 30 GB gp3, Ubuntu 24.04 LTS)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;startSize=28;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;vpc&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;90&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;480&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;250&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;nginx&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Nginx reverse proxy&amp;#xa;- Serves React build (static)&amp;#xa;- /api/* -&amp;gt; localhost:3001&amp;#xa;- /socket.io/* WebSocket upgrade&amp;#xa;- TLS termination (HTTPS/WSS)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;ec2&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;45&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;210&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;100&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;node&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Node.js + Express API&amp;#xa;- Routes / controllers / models&amp;#xa;- JWT + RBAC + validation&amp;#xa;- Socket.IO (restaurant rooms)&amp;#xa;- node-cron reminders/retention&amp;#xa;- PM2 process/startup&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;ec2&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;250&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;45&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;210&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;120&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;static&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;React 18 + Vite build&amp;#xa;(client/dist static assets)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;ec2&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;20&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;165&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;210&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;55&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;env&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Runtime config loaded at startup&amp;#xa;(no secrets in Git/client bundle)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;dashed=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;ec2&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;250&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;180&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;210&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;45&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;dynamodb&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Amazon DynamoDB&amp;#xa;Single table: yori&amp;#xa;PK/SK + GSI1/GSI2&amp;#xa;On-demand, PITR on&amp;#xa;SSE at rest, TLS in transit&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;610&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;70&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;170&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;150&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;ssm&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;AWS Systems Manager&amp;#xa;Parameter Store&amp;#xa;/yori/prod/* SecureString&amp;#xa;(JWT secret, SMTP, config)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;820&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;70&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;170&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;110&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;cloudwatch&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Amazon CloudWatch&amp;#xa;Logs + Metrics + Alarms&amp;#xa;(CPU/status/error signals)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;610&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;270&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;180&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;100&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;budgets&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;AWS Budgets&amp;#xa;$60/month limit&amp;#xa;50% = $30 warning&amp;#xa;80% = $48 critical&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;820&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;270&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;170&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;100&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;iam&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;IAM Role (EC2 Instance Profile)&amp;#xa;Least privilege:&amp;#xa;- dynamodb actions on yori table + GSIs&amp;#xa;- ssm:GetParameter(s) on /yori/prod/*&amp;#xa;- cloudwatch:PutMetricData (scoped)&amp;#xa;No static AWS keys&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;610&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;430&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;380&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;120&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;note&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Scale path (future, not baseline): S3+CloudFront for static/PDF assets; EventBridge+Lambda for cron decoupling; ALB/ASG/Multi-AZ for 2nd location. (See §4.3)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;dashed=1;&#34;</span> <span style="color:#a6e22e">vertex=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;aws&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">x=</span><span style="color:#e6db74">&#34;30&#34;</span> <span style="color:#a6e22e">y=</span><span style="color:#e6db74">&#34;450&#34;</span> <span style="color:#a6e22e">width=</span><span style="color:#e6db74">&#34;520&#34;</span> <span style="color:#a6e22e">height=</span><span style="color:#e6db74">&#34;60&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e1&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;customer&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;internet&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e2&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;staff&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;internet&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e3&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;HTTPS 443 / WSS&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;fontStyle=1;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;internet&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;nginx&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e4&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;/api + /socket.io&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;nginx&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;node&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e5&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Read/Write entities&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;node&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;dynamodb&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e6&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;GetParameter(s)&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;node&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;ssm&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e7&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Logs / metrics&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;node&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;cloudwatch&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e8&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Budget alerts&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;dashed=1;strokeWidth=2;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;cloudwatch&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;budgets&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;mxCell</span> <span style="color:#a6e22e">id=</span><span style="color:#e6db74">&#34;e9&#34;</span> <span style="color:#a6e22e">value=</span><span style="color:#e6db74">&#34;Instance profile attached&#34;</span> <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;endArrow=block;html=1;dashed=1;strokeWidth=2;strokeColor=#B85450;&#34;</span> <span style="color:#a6e22e">edge=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">parent=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">source=</span><span style="color:#e6db74">&#34;iam&#34;</span> <span style="color:#a6e22e">target=</span><span style="color:#e6db74">&#34;ec2&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&lt;mxGeometry</span> <span style="color:#a6e22e">relative=</span><span style="color:#e6db74">&#34;1&#34;</span> <span style="color:#a6e22e">as=</span><span style="color:#e6db74">&#34;geometry&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;/mxCell&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&lt;/root&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/mxGraphModel&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/diagram&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/mxfile&gt;</span>
+</span></span></code></pre></div><h3 id="74-đoạn-cấu-hìnhtriển-khai-minh-họa">7.4 Đoạn cấu hình/triển khai minh họa</h3>
+<p>Các đoạn minh họa dưới đây cho thấy cách thiết kế mục tiêu gắn với mã nguồn hiện có. Nguồn XML draw.io tương tự được nhúng trong báo cáo <code>.md</code>.
+<strong>A. Client Socket.IO same-origin (thay thế hardcode localhost)</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#75715e">// client/src/context/SocketContext.jsx (target design)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// Before: io(&#39;http://localhost:3001&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// After: same-origin, works behind Nginx reverse proxy (HTTPS/WSS)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">io</span> } <span style="color:#a6e22e">from</span> <span style="color:#e6db74">&#39;socket.io-client&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">socket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">io</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">path</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;/socket.io&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">transports</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#39;websocket&#39;</span>, <span style="color:#e6db74">&#39;polling&#39;</span>],
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">withCredentials</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><p><strong>B. Nginx same-origin reverse proxy (minh họa)</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">server</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">listen</span> <span style="color:#ae81ff">80</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server_name</span> <span style="color:#e6db74">yori.example.com</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">return</span> <span style="color:#ae81ff">301</span> <span style="color:#e6db74">https://</span>$host$request_uri;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">server</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">listen</span> <span style="color:#ae81ff">443</span> <span style="color:#e6db74">ssl</span> <span style="color:#e6db74">http2</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server_name</span> <span style="color:#e6db74">yori.example.com</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">root</span> <span style="color:#e6db74">/var/www/yori/client/dist</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">index</span> <span style="color:#e6db74">index.html</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">location</span> <span style="color:#e6db74">/api/</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_pass</span> <span style="color:#e6db74">http://127.0.0.1:3001</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Host</span> $host;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Real-IP</span> $remote_addr;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-For</span> $proxy_add_x_forwarded_for;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-Proto</span> $scheme;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">location</span> <span style="color:#e6db74">/socket.io/</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_pass</span> <span style="color:#e6db74">http://127.0.0.1:3001</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Upgrade</span> $http_upgrade;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Connection</span> <span style="color:#e6db74">&#34;upgrade&#34;</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Host</span> $host;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-For</span> $proxy_add_x_forwarded_for;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-Proto</span> $scheme;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">location</span> <span style="color:#e6db74">/</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">try_files</span> $uri $uri/ <span style="color:#e6db74">/index.html</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>C. IAM policy least-privilege (minh họa, giới hạn một bảng + prefix tham số)</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;YoriDynamoDBTableAccess&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:GetItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:PutItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:UpdateItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:DeleteItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:Query&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:Scan&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:BatchGetItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:BatchWriteItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:TransactWriteItems&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:DescribeTable&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:dynamodb:eu-central-1:&lt;ACCOUNT_ID&gt;:table/yori&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:dynamodb:eu-central-1:&lt;ACCOUNT_ID&gt;:table/yori/index/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;YoriSSMReadOnly&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [<span style="color:#e6db74">&#34;ssm:GetParameter&#34;</span>, <span style="color:#e6db74">&#34;ssm:GetParameters&#34;</span>, <span style="color:#e6db74">&#34;ssm:GetParametersByPath&#34;</span>],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:ssm:eu-central-1:&lt;ACCOUNT_ID&gt;:parameter/yori/prod/*&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;YoriCloudWatchMetrics&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [<span style="color:#e6db74">&#34;cloudwatch:PutMetricData&#34;</span>],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Condition&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;StringEquals&#34;</span>: { <span style="color:#f92672">&#34;cloudwatch:namespace&#34;</span>: <span style="color:#e6db74">&#34;YoriApp&#34;</span> }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>D. Mẫu khóa DynamoDB single-table (minh họa)</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Table: yori (on-demand, PITR enabled)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Primary key:
+</span></span><span style="display:flex;"><span>  PK = ENTITY#&lt;restaurantId or scope&gt;
+</span></span><span style="display:flex;"><span>  SK = &lt;ENTITY&gt;#&lt;id or sortable value&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Examples:
+</span></span><span style="display:flex;"><span>  PK=RESTAURANT#r1  SK=METADATA#r1                     -&gt; restaurant profile
+</span></span><span style="display:flex;"><span>  PK=RESTAURANT#r1  SK=TABLE#t001                       -&gt; table
+</span></span><span style="display:flex;"><span>  PK=RESTAURANT#r1  SK=BOOKING#2026-12-27#b001          -&gt; booking (date-sortable)
+</span></span><span style="display:flex;"><span>  PK=RESTAURANT#r1  SK=ORDER#2026-12-27#o001            -&gt; order
+</span></span><span style="display:flex;"><span>  PK=RESTAURANT#r1  SK=MENU_ITEM#m001                   -&gt; menu item
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>GSI1 (entity-type listing / admin queries):
+</span></span><span style="display:flex;"><span>  GSI1PK = TYPE#BOOKING
+</span></span><span style="display:flex;"><span>  GSI1SK = RESTAURANT#r1#DATE#2026-12-27
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>GSI2 (user/email/status lookup as needed by model access patterns):
+</span></span><span style="display:flex;"><span>  GSI2PK = EMAIL#user@example.com
+</span></span><span style="display:flex;"><span>  GSI2SK = USER#u001
+</span></span></code></pre></div><p>Các đoạn minh họa dưới đây cho thấy cách thiết kế mục tiêu gắn với mã nguồn hiện có: snippet Socket.IO thay hardcode localhost bằng same-origin; cấu hình Nginx xác định điểm vào HTTPS/WSS duy nhất; IAM policy thu hẹp quyền theo đúng bảng và prefix tham số; mẫu khóa DynamoDB thể hiện cách chuyển access pattern Firestore sang khóa/GSI có chủ đích.</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="../../../vi/4-workshop/4.07-cost-estimation/" title="Ước tính chi phí (§6)"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="../../../vi/4-workshop/4.09-validation-and-cleanup/" title="Checklist validation &amp; Dọn dẹp tài nguyên (§3.4–§3.5)" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="../../../js/clipboard.min.js?1798779566"></script>
+    <script src="../../../js/perfect-scrollbar.min.js?1798779566"></script>
+    <script src="../../../js/perfect-scrollbar.jquery.min.js?1798779566"></script>
+    <script src="../../../js/jquery.sticky.js?1798779566"></script>
+    <script src="../../../js/featherlight.min.js?1798779566"></script>
+    <script src="../../../js/highlight.pack.js?1798779566"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="../../../js/modernizr.custom-3.6.0.js?1798779566"></script>
+    <script src="../../../js/learn.js?1798779566"></script>
+    <script src="../../../js/hugo-learn.js?1798779566"></script>
+
+    <link href="../../../mermaid/mermaid.css?1798779566" rel="stylesheet" />
+    <script src="../../../mermaid/mermaid.js?1798779566"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

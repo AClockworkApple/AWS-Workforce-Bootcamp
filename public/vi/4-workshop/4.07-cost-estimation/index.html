@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="description" content="Bilingual AWS migration readiness &amp; feasibility case study for Yori Web App (FCAJ / AWS Study Group)">
+<meta name="author" content="Lê Thái An (GCH230249)">
+
+    <link rel="icon" href="../../../images/favicon.png" type="image/png">
+
+    <title>Ước tính chi phí (§6) :: Yori Web App — Case Study chuyển đổi AWS</title>
+
+    
+    <link href="../../../css/nucleus.css?1798779566" rel="stylesheet">
+    <link href="../../../css/fontawesome-all.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/hybrid.css?1798779566" rel="stylesheet">
+    <link href="../../../css/featherlight.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/perfect-scrollbar.min.css?1798779566" rel="stylesheet">
+    <link href="../../../css/auto-complete.css?1798779566" rel="stylesheet">
+    <link href="../../../css/atom-one-dark-reasonable.css?1798779566" rel="stylesheet">
+    <link href="../../../css/theme.css?1798779566" rel="stylesheet">
+    <link href="../../../css/hugo-theme.css?1798779566" rel="stylesheet">
+    
+    <link href="../../../css/theme-workshop.css?1798779566" rel="stylesheet">
+    
+    
+
+    <script src="../../../js/jquery-3.3.1.min.js?1798779566"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="../../../vi/4-workshop/4.07-cost-estimation/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="../../../">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="../../../js/lunr.min.js?1798779566"></script>
+<script type="text/javascript" src="../../../js/auto-complete.js?1798779566"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/vi";
+    
+</script>
+<script type="text/javascript" src="../../../js/search.js?1798779566"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/" title="Nhật ký công việc" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/">
+           <b> 1 </b> Nhật ký công việc
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.01-week1/" title="Nhật ký Tuần 1" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.01-week1/">
+           <b> 1.01 </b> Nhật ký Tuần 1
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.02-week2/" title="Nhật ký Tuần 2" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.02-week2/">
+           <b> 1.02 </b> Nhật ký Tuần 2
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.03-week3/" title="Nhật ký Tuần 3" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.03-week3/">
+           <b> 1.03 </b> Nhật ký Tuần 3
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.04-week4/" title="Nhật ký Tuần 4" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.04-week4/">
+           <b> 1.04 </b> Nhật ký Tuần 4
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.05-week5/" title="Nhật ký Tuần 5" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.05-week5/">
+           <b> 1.05 </b> Nhật ký Tuần 5
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.06-week6/" title="Nhật ký Tuần 6" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.06-week6/">
+           <b> 1.06 </b> Nhật ký Tuần 6
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.07-week7/" title="Nhật ký Tuần 7" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.07-week7/">
+           <b> 1.07 </b> Nhật ký Tuần 7
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.08-week8/" title="Nhật ký Tuần 8" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.08-week8/">
+           <b> 1.08 </b> Nhật ký Tuần 8
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.09-week9/" title="Nhật ký Tuần 9" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.09-week9/">
+           <b> 1.09 </b> Nhật ký Tuần 9
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.10-week10/" title="Nhật ký Tuần 10" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.10-week10/">
+           <b> 1.10 </b> Nhật ký Tuần 10
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.11-week11/" title="Nhật ký Tuần 11" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.11-week11/">
+           <b> 1.11 </b> Nhật ký Tuần 11
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-worklog/1.12-week12/" title="Nhật ký Tuần 12" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/1-worklog/1.12-week12/">
+           <b> 1.12 </b> Nhật ký Tuần 12
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-proposal/" title="Đề xuất" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/2-proposal/">
+           <b> 2 </b> Đề xuất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-eventparticipated/" title="Sự kiện đã tham gia" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/3-eventparticipated/">
+           <b> 3 </b> Sự kiện đã tham gia
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/" title="Workshop" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/">
+           <b> 4 </b> Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.01-overview/" title="Tổng quan, Yêu cầu, Mục tiêu &amp; Phạm vi (§2.1, §2.2, §2.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.01-overview/">
+           <b> 4.1 </b> Tổng quan, Yêu cầu, Mục tiêu &amp; Phạm vi (§2.1, §2.2, §2.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.02-problem-statement/" title="Phát biểu vấn đề (§1)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.02-problem-statement/">
+           <b> 4.2 </b> Phát biểu vấn đề (§1)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.03-proposed-solution/" title="Giải pháp đề xuất &amp; Kiến trúc mục tiêu (§2.1–§2.4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.03-proposed-solution/">
+           <b> 4.3 </b> Giải pháp đề xuất &amp; Kiến trúc mục tiêu (§2.1–§2.4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.04-workflow-and-runbook/" title="Quy trình đầu-cuối &amp; Runbook chuyển đổi (§3.1–§3.3)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.04-workflow-and-runbook/">
+           <b> 4.4 </b> Quy trình đầu-cuối &amp; Runbook chuyển đổi (§3.1–§3.3)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.05-additional-design/" title="Thiết kế bổ sung: Bảo mật, Giám sát, Mở rộng &amp; Rủi ro (§4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.05-additional-design/">
+           <b> 4.5 </b> Thiết kế bổ sung: Bảo mật, Giám sát, Mở rộng &amp; Rủi ro (§4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.06-aws-service-responsibilities/" title="Trách nhiệm dịch vụ AWS (§5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.06-aws-service-responsibilities/">
+           <b> 4.6 </b> Trách nhiệm dịch vụ AWS (§5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.07-cost-estimation/" title="Ước tính chi phí (§6)" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="../../../vi/4-workshop/4.07-cost-estimation/">
+           <b> 4.7 </b> Ước tính chi phí (§6)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.08-architecture-diagram/" title="Sơ đồ kiến trúc &amp; XML draw.io (§7)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.08-architecture-diagram/">
+           <b> 4.8 </b> Sơ đồ kiến trúc &amp; XML draw.io (§7)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-workshop/4.09-validation-and-cleanup/" title="Checklist validation &amp; Dọn dẹp tài nguyên (§3.4–§3.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/4-workshop/4.09-validation-and-cleanup/">
+           <b> 4.9 </b> Checklist validation &amp; Dọn dẹp tài nguyên (§3.4–§3.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-self-evaluation/" title="Tự đánh giá" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/5-self-evaluation/">
+           <b> 5 </b> Tự đánh giá
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-sharing-and-feedback/" title="Chia sẻ và Phản hồi" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../../vi/6-sharing-and-feedback/">
+           <b> 6 </b> Chia sẻ và Phản hồi
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="/4-workshop/4.07-cost-estimation/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="/vi/4-workshop/4.07-cost-estimation/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    <b>Workshop</b> <br>
+    <i>AWS Migration Readiness & Feasibility Assessment: Yori Web App</i> <br>
+</left>
+<left>
+    <br>
+    <b> Last Updated </b> <br>
+    <i><font color=orange>31-12-2026</font></i>
+</left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='../../../vi/'>Báo cáo thực tập — Case Study chuyển đổi AWS cho Yori Web App</a> > <a href='../../../vi/4-workshop/'>Workshop</a> > Ước tính chi phí (§6)
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#61-bối-cảnh-thực-tế-của-nhà-hàng">6.1 Bối cảnh thực tế của nhà hàng</a></li>
+        <li><a href="#62-cơ-sở-tính-giá-và-giả-định">6.2 Cơ sở tính giá và giả định</a></li>
+        <li><a href="#63-bảng-chi-phí-theo-tháng">6.3 Bảng chi phí theo tháng</a></li>
+        <li><a href="#64-dự-chiếu-12-tháng">6.4 Dự chiếu 12 tháng</a></li>
+        <li><a href="#65-ngưỡng-cảnh-báo-aws-budgets">6.5 Ngưỡng cảnh báo AWS Budgets</a></li>
+        <li><a href="#66-quy-tắc-kiểm-soát-chi-phí-và-dọn-dẹp">6.6 Quy tắc kiểm soát chi phí và dọn dẹp</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Ước tính chi phí (§6)
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="61-bối-cảnh-thực-tế-của-nhà-hàng">6.1 Bối cảnh thực tế của nhà hàng</h3>
+<p>| Thông tin đã xác minh | Hệ quả cho thiết kế và mô hình chi phí |</p>
+<p>Ước tính chi phí cho một case study chỉ đáng tin khi xuất phát từ doanh nghiệp thực tế thay vì một mẫu chung chung. Trang web chính thức của <strong>Yori Deggendorf</strong> (<code>https://www.yori-deggendorf.de/</code> và <code>https://yori-deggendorf.de/elementor-117/</code>) cung cấp các thông tin có thể xác minh sau:</p>
+<ul>
+<li><strong>Địa chỉ và liên hệ:</strong> Yori Deggendorf, Westlicher Stadtgraben 21, 94469 Deggendorf, Bavaria; <code>info@yori-deggendorf.de</code>, <code>+49 991 9815 6853</code>; kênh mạng xã hội Instagram <code>@yori.dg21</code> và Facebook.</li>
+<li><strong>Mô hình kinh doanh:</strong> nhà hàng fusion Nhật Bản / sushi phục vụ sushi, sashimi, tempura, có <strong>Mittagskarte</strong> (thực đơn trưa) và phục vụ bữa tối / buổi tiệc. Trang giới thiệu các nhà sáng lập là Anh-Tuan Ho (founder) và Ngoc-Tien Nguyen (co-founder), cho thấy quy mô vận hành nhỏ do chủ sở hữu trực tiếp quản lý, không phải tổ chức CNTT quy mô lớn.</li>
+<li><strong>Công bố thực đơn:</strong> trang có liên kết file PDF <code>Speisekarte</code> (ngày tháng 01/2026) làm thực đơn công khai hiện tại. Trong thiết kế AWS này, <strong>bản ghi danh mục thực đơn (menu catalog)</strong> được chuyển sang DynamoDB (<code>menu_items</code>, thực đơn chung và nhập thực đơn riêng theo nhà hàng), còn file PDF/asset nhị phân hiện tại nằm ngoài phạm vi chuyển đổi trừ khi được đưa vào sau này (xem lộ trình mở rộng S3 + CloudFront tại §4.3).</li>
+<li><strong>Thông tin không công bố:</strong> trang chính thức không nêu số ghế, số bàn, giờ mở cửa, số khách/ngày, số lượt đặt bàn hay doanh thu. Vì vậy, các con số lưu lượng ở §6.2 là <strong>kịch bản mô hình hóa</strong>, không phải số liệu đo được từ nhà hàng.</li>
+</ul>
+<p>Từ các thông tin đã xác minh trên có thể suy ra trực tiếp các giả định thiết kế và chi phí sau:</p>
+<p>| Thông tin đã xác minh | Hệ quả cho thiết kế và mô hình chi phí                                                                                                                                                                                                                                                                                     |
+| Một địa điểm duy nhất tại Deggendorf, Bavaria      | Khẳng định <code>eu-central-1</code> (Frankfurt) là khu vực gần nhất phù hợp và giúp lưu trữ dữ liệu tại EU theo định hướng GDPR của ứng dụng. Không có cơ sở cho multi-region hay replication liên region cho một địa điểm.                                                                                                   |
+| Đội ngũ nhỏ do chủ sở hữu quản lý, một địa điểm công khai | Số phiên nhân viên đồng thời và lưu lượng Socket.IO ở mức khiêm tốn; một EC2 có cấu hình phù hợp là đủ. Thực thể <code>restaurants</code> và room theo nhà hàng vẫn được giữ cho khả năng mở rộng, với ALB/ASG/Multi-AZ là bước scale sau (§4.3).                                                                                             |
+| Phục vụ trưa (<code>Mittagskarte</code>) và tối; đặt bàn trước       | Lưu lượng tập trung theo khung giờ ăn thay vì phân bổ đều 24 giờ. DynamoDB on-demand hấp thụ giờ cao điểm mà không phải trả cho capacity provisioned lúc vắng khách; EC2 vẫn tính 730 giờ/tháng vì trang thực đơn/đặt bàn công khai, truy cập nhân viên và <code>node-cron</code> nhắc lịch phải luôn sẵn sàng giữa các buổi phục vụ. |
+| Liên hệ qua email, điện thoại, mạng xã hội                | Khớp với luồng Nodemailer gửi xác nhận/nhắc lịch đặt bàn trong codebase; cấu hình SMTP/JWT runtime đặt trong SSM Parameter Store. Không giả định chi phí SMS hay push notification lưu lượng lớn.                                                                                                                          |
+| Hóa đơn VAT chuẩn Đức và xử lý GDPR trong ứng dụng        | PITR và thời gian giữ log (retention) 14–30 ngày phục vụ cả phục hồi vận hành lẫn tối thiểu hóa dữ liệu, không chỉ là tùy chọn kỹ thuật.                                                                                                                                                                                                   |</p>
+<h3 id="62-cơ-sở-tính-giá-và-giả-định">6.2 Cơ sở tính giá và giả định</h3>
+<p>| Giả định | Giá trị | Lý do |</p>
+<p>Ước tính mô hình hóa <strong>Yori Web App khi vận hành thực tế</strong> tại <strong><code>eu-central-1</code> (EU Frankfurt)</strong> theo giá On-Demand từ AWS Price List / AWS Pricing Calculator . Không giả định Savings Plans, Reserved Instances hay tín dụng miễn phí đăng ký, vì mục tiêu là cho thấy chi phí định kỳ thực tế của một hệ thống vận hành ổn định với cấu hình phù hợp. Đây là <strong>ước tính lập kế hoạch</strong>; không có hóa đơn AWS, ảnh chụp console thanh toán hay số tiền đã chi thực tế nào được khẳng định.</p>
+<p>| Giả định                  | Giá trị                                                                                                                    | Lý do                                                                                                                                                                                       |
+| Khu vực                   | <code>eu-central-1</code> (Frankfurt)                                                                                                 | Độ trễ thấp tới Deggendorf/Bavaria (§6.1); phù hợp định hướng lưu trữ dữ liệu tại EU cho tính năng theo GDPR.                                                                               |
+| Compute                   | 1 × <code>t3.medium</code> Linux, On-Demand, 730 giờ/tháng                                                                            | 2 vCPU / 4 GiB cho Node.js + Nginx + React build + Socket.IO + <code>node-cron</code> chạy liên tục; chọn cao hơn <code>t3.small</code> (2 GiB) để đảm bảo vận hành thực tế nhưng vẫn thấp xa <code>t3.large</code> (8 GiB). |
+| Lưu trữ                   | 30 GB Amazon EBS gp3                                                                                                       | Hệ điều hành, package Node.js/Nginx, React build, log ứng dụng/Nginx và dung lượng cho retention 14–30 ngày (§6.1).                                                                         |
+| Elastic IP                | 1 EIP gắn với instance đang chạy                                                                                           | Địa chỉ công cộng ổn định; không tính phí khi gắn vào instance đang chạy.                                                                                                                   |
+| Truyền dữ liệu ra (egress) | ~20 GB outbound/tháng                                                                                                      | Nằm trong hạn mức 100 GB/tháng egress internet miễn phí áp dụng tại các khu vực AWS; phần vượt hạn mức được tính riêng trong Pricing Calculator.                                      |
+| DynamoDB                  | On-demand, bảng <code>yori</code> + GSIs; ~1,5 triệu RRU (read request unit) + ~0,5 triệu WRU (write request unit)/tháng; ~5 GB lưu trữ; bật PITR | Mô hình hóa theo đỉnh giờ ăn cho duyệt menu, xác thực, đặt bàn, đặt món và cập nhật định kỳ (§6.1); on-demand tránh đặt trước capacity lúc vắng khách.                                      |
+| SSM Parameter Store + IAM | Tham số Standard SecureString dưới <code>/yori/prod/*</code>; IAM instance role cho EC2                                               | Tham số Standard miễn phí; IAM role không phát sinh phí dịch vụ.                                                                                                                            |
+| CloudWatch + AWS Budgets  | 5 alarm chuẩn, 2 custom metric, ~2 GB log ingest + ~2 GB lưu log/tháng; 2 budget                                           | Phủ CPU/status EC2, throttling/lỗi DynamoDB, pattern lỗi ứng dụng và giám sát chi phí; 2 AWS Budgets đầu tiên miễn phí.                                                                     |</p>
+<h3 id="63-bảng-chi-phí-theo-tháng">6.3 Bảng chi phí theo tháng</h3>
+<p>Nhìn dưới góc case study, <strong>compute là khoản chiếm ưu thế (~83% mức cơ sở)</strong>: một <code>t3.medium</code> chạy 24/7 tốn $35,04 vì trang đặt bàn/thực đơn công khai và tác vụ nhắc lịch email phải luôn truy cập được ngay cả ngoài giờ phục vụ. Lưu trữ và giám sát chiếm phần nhỏ nhưng đáng kể ($2,86 cho gp3 và $2,42 cho CloudWatch log, alarm, custom metric). DynamoDB chỉ ~$1,83/tháng vì tập dữ liệu nhỏ (~5 GB, nằm trong hạn mức 25 GB lưu trữ on-demand miễn phí) và giá on-demand tính theo read/write unit thực tế thay vì theo giờ capacity được provisioned — hệ quả trực tiếp của lưu lượng theo khung giờ ăn tại §6.1. IAM, tham số SSM Standard, EIP đã gắn và 2 AWS Budgets đầu tiên không phát sinh phí dịch vụ trong thiết kế này.</p>
+<p>| Dịch vụ / Hạng mục                         | Đơn giá (<code>eu-central-1</code>, tháng 12/2026) | Quy mô giả định      | Chi phí ước tính/tháng |
+| Amazon EC2 <code>t3.medium</code> (Linux On-Demand)   | $0,048/giờ                              | 730 giờ              | <strong>$35,04</strong>             |
+| Amazon EBS gp3                             | $0,0952/GB-tháng                        | 30 GB                | <strong>$2,86</strong>              |
+| Elastic IP (đã gắn, instance đang chạy)    | $0,00                                   | 1 EIP                | <strong>$0,00</strong>              |
+| Data transfer ra internet                  | Trong hạn mức miễn phí 100 GB/tháng     | ~20 GB               | <strong>$0,00</strong>              |
+| DynamoDB on-demand — đọc                   | $0,1525 / triệu RRU                     | 1,5 triệu RRU        | <strong>$0,23</strong>              |
+| DynamoDB on-demand — ghi                   | $0,7625 / triệu WRU                     | 0,5 triệu WRU        | <strong>$0,38</strong>              |
+| Lưu trữ DynamoDB (25 GB đầu miễn phí)      | $0,00/GB-tháng (≤25 GB)                 | ~5 GB                | <strong>$0,00</strong>              |
+| Lưu trữ backup PITR DynamoDB (khuyến nghị) | $0,2448/GB-tháng                        | 5 GB                 | <strong>$1,22</strong>              |
+| SSM Parameter Store (Standard)             | Miễn phí                                | ≤10 tham số Standard | <strong>$0,00</strong>              |
+| AWS IAM (instance role)                    | Miễn phí                                | 1 role + 1 policy    | <strong>$0,00</strong>              |
+| CloudWatch Logs — ingest (nhận log)        | $0,63/GB                                | 2 GB                 | <strong>$1,26</strong>              |
+| CloudWatch Logs — lưu trữ                  | $0,0324/GB-tháng                        | 2 GB-tháng           | <strong>$0,06</strong>              |
+| CloudWatch alarm chuẩn                     | $0,10/alarm-tháng                       | 5 alarm              | <strong>$0,50</strong>              |
+| CloudWatch custom metric                   | $0,30/metric-tháng                      | 2 metric             | <strong>$0,60</strong>              |
+| AWS Budgets                                | 2 budget đầu miễn phí                   | 2 budget             | <strong>$0,00</strong>              |
+| <strong>Tổng (baseline vận hành ổn định)</strong>       |                                         |                      | <strong>≈ $42,15 / tháng</strong>   |</p>
+<p>Độ nhạy theo cấu hình: dùng <code>t3.small</code> ($0,024/giờ -&gt; $17,52/tháng) đưa baseline xuống ≈ <strong>$24,63/tháng</strong>; nâng lên <code>t3.large</code> ($0,096/giờ -&gt; $70,08/tháng) đưa lên ≈ <strong>$76,71/tháng</strong>. Đây là các kịch bản tính toán trên Pricing Calculator, không phải hóa đơn thực tế.</p>
+<h3 id="64-dự-chiếu-12-tháng">6.4 Dự chiếu 12 tháng</h3>
+<p>| Tháng | Modeled estimate | Yếu tố chính |</p>
+<p>Dự chiếu <strong>không</strong> giả định tăng trưởng tuyến tính, vì chỉ một phần hạ tầng tăng theo tải: EC2, EBS, EIP, IAM, SSM, alarm và custom metric giữ cố định ở cấu hình đã sizing; trong khi request/lưu trữ DynamoDB, backup PITR và nhận/lưu log CloudWatch tăng dần khi booking, đơn hàng và log vận hành tích lũy qua 12 tháng. Mức tăng mô hình từ $42,15 lên $48,70 vào tháng 12 (~16%) phản ánh tăng trưởng khiêm tốn cho một nhà hàng có một địa điểm, không phải mở rộng lưu lượng lớn; nếu số ghế hoặc công suất thực tế khác biệt đáng kể, cần điều chỉnh giả định sizing tại §6.2 trước khi chốt ngân sách production. Đây là mô hình lập kế hoạch, không phải bản ghi thanh toán.</p>
+<p>| Tháng             | Ước tính mô hình | Yếu tố chính                                         |
+| 1–3               | $42,15 / tháng   | Baseline <code>t3.medium</code>, 30 GB gp3, ~2 GB log/tháng.    |
+| 4–5               | $43,20 / tháng   | Log và dữ liệu DynamoDB tăng dần.                    |
+| 6                 | $44,30 / tháng   | Lượng request tăng nhẹ.                              |
+| 7–8               | $45,40 / tháng   | Dung lượng backup PITR tăng cùng kích thước bảng.    |
+| 9–10              | $46,50 / tháng   | Lượng request và log ingest tăng.        |
+| 11                | $47,60 / tháng   | Dữ liệu và log tiếp tục tăng.                        |
+| 12                | $48,70 / tháng   | Tháng cao nhất trong cấu hình đã sizing.             |
+| <strong>Tổng 12 tháng</strong> | <strong>≈ $537</strong>       | Baseline nhân 12 tháng ở trạng thái ổn định: ≈ $506. |</p>
+<h3 id="65-ngưỡng-cảnh-báo-aws-budgets">6.5 Ngưỡng cảnh báo AWS Budgets</h3>
+<p>| Ngân sách | Amount | Threshold | Hành động khi nhận cảnh báo |</p>
+<p>Ngưỡng ngân sách được tính từ baseline ≈ $42,15/tháng thay vì đặt tùy ý. <strong>Warning $30 (50%)</strong> nhằm phát hiện bất thường khi còn nhỏ — ví dụ instance thử nghiệm quên tắt, EIP chưa gắn hoặc log debug tăng đột biến. <strong>Critical $48 (80%)</strong> nằm ngay trên mức vận hành bình thường, tạo vùng đệm cho một tuần đông khách mà không gây cảnh báo liên tục, nhưng vẫn kích hoạt trước khi hết tháng. <strong>Ngân sách $60/tháng</strong> cao hơn baseline khoảng 1,4 lần, phù hợp biến động traffic vừa phải; một lần <em>chủ động</em> nâng cấp lên <code>t3.large</code> (≈ $76,71/tháng, §6.3) cần điều chỉnh ngân sách cùng estimate mới, vì cảnh báo dùng để phát hiện thay đổi ngoài ý muốn chứ không ngăn chặn scale có kế hoạch. AWS Budgets chỉ <strong>thông báo</strong>, <strong>không</strong> tự động khóa chi tiêu.</p>
+<p>| Ngân sách                       | Hạn mức                          | Ngưỡng                   | Hành động khi nhận cảnh báo                                                                                                                   |
+| Ngân sách chi phí tháng (chính) | <strong>$60 / tháng</strong> (~1,4× baseline) | <strong>Warning ở 50% = $30</strong>  | Kiểm tra sớm: xác nhận loại instance, dung lượng EBS, retention log và không có tài nguyên thử nghiệm còn chạy.                               |
+| Ngân sách chi phí tháng (chính) | <strong>$60 / tháng</strong>                  | <strong>Critical ở 80% = $48</strong> | Xem Cost Explorer theo dịch vụ, đối chiếu bảng §6.2, hạn chế/dọn tài nguyên phát sinh ngoài dự kiến, cân nhắc dừng instance không production. |
+| Ngân sách chi phí tháng (chính) | <strong>$60 / tháng</strong>                  | <strong>100% = $60</strong>           | Xử lý nâng cao: kiểm kê toàn bộ tài nguyên theo quy trình §3.5 và tạm dừng workload không thiết yếu.                                          |</p>
+<p>Các ngưỡng này khớp với bảng giám sát tại §4.2, nơi cảnh báo warning/critical của AWS Budgets thuộc lớp giám sát vận hành.</p>
+<h3 id="66-quy-tắc-kiểm-soát-chi-phí-và-dọn-dẹp">6.6 Quy tắc kiểm soát chi phí và dọn dẹp</h3>
+<p>Đối với nhà hàng một địa điểm, kiểm soát chi phí thiên về tránh tài nguyên không dùng nhưng vẫn phát sinh phí và log tăng không giới hạn hơn là tối ưu hạ tầng quy mô lớn. Vì ứng dụng đã có luồng đồng ý/lưu trữ/xóa dữ liệu theo GDPR, chính sách giữ log còn có ý nghĩa tối thiểu hóa dữ liệu, không chỉ là quyết định tiết kiệm chi phí.</p>
+<ol>
+<li><strong>Chọn đúng cấu hình compute trước:</strong> bắt đầu từ nhóm instance trong kịch bản mô hình hóa và điều chỉnh theo xu hướng CPU/memory trên CloudWatch; không chạy instance lớn hơn &ldquo;phòng khi cần&rdquo;.</li>
+<li><strong>Giới hạn chi phí log:</strong> cấu hình retention log CloudWatch (ví dụ 14–30 ngày) và tránh bật log debug trên production.</li>
+<li><strong>Giữ DynamoDB on-demand ở baseline:</strong> chỉ cân nhắc provisioned + autoscaling khi traffic ổn định và dự đoán được; theo dõi throttling và system error trước khi đổi chế độ.</li>
+<li><strong>Không để tài nguyên rỗi phát sinh phí:</strong> thu hồi EIP chưa gắn, EBS volume không dùng và snapshot cũ; dừng instance không production ngoài giờ làm việc.</li>
+<li><strong>Rà soát định kỳ:</strong> kiểm tra AWS Budgets và Cost Explorer ít nhất hằng tuần trong giai đoạn triển khai và hằng tháng khi vận hành ổn định; đối chiếu từng dịch vụ với §6.2.</li>
+<li><strong>Dọn dẹp khi kết thúc dự án:</strong> thực hiện quy trình §3.5 (terminate EC2, xóa EBS/EIP, xóa bảng và backup DynamoDB, xóa SSM parameter, tắt/xóa alarm và budget) để chi phí lặp lại trở về ≈ $0. Bản đánh giá này không khẳng định đã thực hiện dọn dẹp.</li>
+</ol>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="../../../vi/4-workshop/4.06-aws-service-responsibilities/" title="Trách nhiệm dịch vụ AWS (§5)"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="../../../vi/4-workshop/4.08-architecture-diagram/" title="Sơ đồ kiến trúc &amp; XML draw.io (§7)" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="../../../js/clipboard.min.js?1798779566"></script>
+    <script src="../../../js/perfect-scrollbar.min.js?1798779566"></script>
+    <script src="../../../js/perfect-scrollbar.jquery.min.js?1798779566"></script>
+    <script src="../../../js/jquery.sticky.js?1798779566"></script>
+    <script src="../../../js/featherlight.min.js?1798779566"></script>
+    <script src="../../../js/highlight.pack.js?1798779566"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="../../../js/modernizr.custom-3.6.0.js?1798779566"></script>
+    <script src="../../../js/learn.js?1798779566"></script>
+    <script src="../../../js/hugo-learn.js?1798779566"></script>
+
+    <link href="../../../mermaid/mermaid.css?1798779566" rel="stylesheet" />
+    <script src="../../../mermaid/mermaid.js?1798779566"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

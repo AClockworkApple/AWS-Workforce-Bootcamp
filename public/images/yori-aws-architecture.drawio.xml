@@ -1,0 +1,110 @@
+<mxfile host="app.diagrams.net" modified="2026-12-27T00:00:00.000Z" agent="OpenCode" version="24.7.17" type="device">
+  <diagram id="yori-aws-arch" name="Yori AWS Target Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Yori Web App - AWS Migration Target Architecture (eu-central-1)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="Users / Người dùng" style="swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="220" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="customer" value="Public customer&#xa;Khách hàng&#xa;(Browser / mobile web)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="users">
+          <mxGeometry x="20" y="50" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="staff" value="Restaurant staff&#xa;Owner / Manager / Staff&#xa;(Admin panel browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="users">
+          <mxGeometry x="20" y="150" width="180" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="internet" value="Internet&#xa;HTTPS / WSS" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="190" width="170" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="aws" value="AWS Cloud - eu-central-1 (Frankfurt)" style="swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#FF9900;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="90" width="1010" height="620" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vpc" value="VPC / Public subnet (single-AZ baseline)" style="swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F9FF;strokeColor=#147EBA;dashed=1;fontStyle=1;startSize=28;" vertex="1" parent="aws">
+          <mxGeometry x="30" y="50" width="520" height="360" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sg" value="Security Group: 80/443 public, 22 restricted; app port 3001 localhost only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="40" width="480" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ec2" value="EC2 (t3.medium, 30 GB gp3, Ubuntu 24.04 LTS)" style="swimlane;rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;startSize=28;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="90" width="480" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="nginx" value="Nginx reverse proxy&#xa;- Serves React build (static)&#xa;- /api/* -&gt; localhost:3001&#xa;- /socket.io/* WebSocket upgrade&#xa;- TLS termination (HTTPS/WSS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;" vertex="1" parent="ec2">
+          <mxGeometry x="20" y="45" width="210" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="node" value="Node.js + Express API&#xa;- Routes / controllers / models&#xa;- JWT + RBAC + validation&#xa;- Socket.IO (restaurant rooms)&#xa;- node-cron reminders/retention&#xa;- PM2 process/startup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;" vertex="1" parent="ec2">
+          <mxGeometry x="250" y="45" width="210" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="static" value="React 18 + Vite build&#xa;(client/dist static assets)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;" vertex="1" parent="ec2">
+          <mxGeometry x="20" y="165" width="210" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="env" value="Runtime config loaded at startup&#xa;(no secrets in Git/client bundle)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;dashed=1;" vertex="1" parent="ec2">
+          <mxGeometry x="250" y="180" width="210" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dynamodb" value="Amazon DynamoDB&#xa;Single table: yori&#xa;PK/SK + GSI1/GSI2&#xa;On-demand, PITR on&#xa;SSE at rest, TLS in transit" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="aws">
+          <mxGeometry x="610" y="70" width="170" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ssm" value="AWS Systems Manager&#xa;Parameter Store&#xa;/yori/prod/* SecureString&#xa;(JWT secret, SMTP, config)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="aws">
+          <mxGeometry x="820" y="70" width="170" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cloudwatch" value="Amazon CloudWatch&#xa;Logs + Metrics + Alarms&#xa;(CPU/status/error signals)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="aws">
+          <mxGeometry x="610" y="270" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="budgets" value="AWS Budgets&#xa;$60/month limit&#xa;50% = $30 warning&#xa;80% = $48 critical" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="aws">
+          <mxGeometry x="820" y="270" width="170" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="iam" value="IAM Role (EC2 Instance Profile)&#xa;Least privilege:&#xa;- dynamodb actions on yori table + GSIs&#xa;- ssm:GetParameter(s) on /yori/prod/*&#xa;- cloudwatch:PutMetricData (scoped)&#xa;No static AWS keys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;" vertex="1" parent="aws">
+          <mxGeometry x="610" y="430" width="380" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Scale path (future, not baseline): S3+CloudFront for static/PDF assets; EventBridge+Lambda for cron decoupling; ALB/ASG/Multi-AZ for 2nd location. (See §4.3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;dashed=1;" vertex="1" parent="aws">
+          <mxGeometry x="30" y="450" width="520" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="customer" target="internet">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="staff" target="internet">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="HTTPS 443 / WSS" style="endArrow=block;html=1;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="internet" target="nginx">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="/api + /socket.io" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="nginx" target="node">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Read/Write entities" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="node" target="dynamodb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="GetParameter(s)" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="node" target="ssm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Logs / metrics" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="node" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="Budget alerts" style="endArrow=block;html=1;dashed=1;strokeWidth=2;" edge="1" parent="1" source="cloudwatch" target="budgets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="Instance profile attached" style="endArrow=block;html=1;dashed=1;strokeWidth=2;strokeColor=#B85450;" edge="1" parent="1" source="iam" target="ec2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

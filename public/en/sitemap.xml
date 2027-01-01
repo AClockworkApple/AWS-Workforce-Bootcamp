@@ -2,19 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/1-create-new-aws-account/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="vi"
-                href="/vi/1-create-new-aws-account/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="/1-create-new-aws-account/"
-                />
-  </url><url>
     <loc>/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
@@ -26,85 +15,356 @@
                 href="/"
                 />
   </url><url>
-    <loc>/1-create-new-aws-account/1.1-find-account-id/</loc>
-  </url><url>
-    <loc>/2-mfa-setup-for-aws-user-root/1-virtual-mfa-device/</loc>
+    <loc>/4-workshop/4.01-overview/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-mfa-setup-for-aws-user-root/1-virtual-mfa-device/"
+                href="/vi/4-workshop/4.01-overview/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-mfa-setup-for-aws-user-root/1-virtual-mfa-device/"
+                href="/4-workshop/4.01-overview/"
                 />
   </url><url>
-    <loc>/2-mfa-setup-for-aws-user-root/</loc>
+    <loc>/1-worklog/1.01-week1/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-mfa-setup-for-aws-user-root/"
+                href="/vi/1-worklog/1.01-week1/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-mfa-setup-for-aws-user-root/"
+                href="/1-worklog/1.01-week1/"
                 />
   </url><url>
-    <loc>/2-mfa-setup-for-aws-user-root/2-u2f-security-key/</loc>
+    <loc>/1-worklog/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-mfa-setup-for-aws-user-root/2-u2f-security-key/"
+                href="/vi/1-worklog/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-mfa-setup-for-aws-user-root/2-u2f-security-key/"
+                href="/1-worklog/"
                 />
   </url><url>
-    <loc>/1-create-new-aws-account/1.2-update-account/</loc>
-  </url><url>
-    <loc>/3-create-admin-user-and-group/</loc>
+    <loc>/4-workshop/4.02-problem-statement/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/3-create-admin-user-and-group/"
+                href="/vi/4-workshop/4.02-problem-statement/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/3-create-admin-user-and-group/"
+                href="/4-workshop/4.02-problem-statement/"
                 />
   </url><url>
-    <loc>/1-create-new-aws-account/1.3-aws-account-alias/</loc>
-  </url><url>
-    <loc>/2-mfa-setup-for-aws-user-root/3-other-hardware-mfa-device/</loc>
+    <loc>/2-proposal/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/2-mfa-setup-for-aws-user-root/3-other-hardware-mfa-device/"
+                href="/vi/2-proposal/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/2-mfa-setup-for-aws-user-root/3-other-hardware-mfa-device/"
+                href="/2-proposal/"
                 />
   </url><url>
-    <loc>/4-verify-new-account/</loc>
+    <loc>/1-worklog/1.02-week2/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="/vi/4-verify-new-account/"
+                href="/vi/1-worklog/1.02-week2/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/4-verify-new-account/"
+                href="/1-worklog/1.02-week2/"
                 />
   </url><url>
-    <loc>/1-create-new-aws-account/1.4-close-account/</loc>
+    <loc>/3-eventparticipated/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/3-eventparticipated/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/3-eventparticipated/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.03-proposed-solution/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.03-proposed-solution/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.03-proposed-solution/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.03-week3/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.03-week3/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.03-week3/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.04-workflow-and-runbook/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.04-workflow-and-runbook/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.04-workflow-and-runbook/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.04-week4/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.04-week4/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.04-week4/"
+                />
+  </url><url>
+    <loc>/4-workshop/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.05-additional-design/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.05-additional-design/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.05-additional-design/"
+                />
+  </url><url>
+    <loc>/5-self-evaluation/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/5-self-evaluation/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/5-self-evaluation/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.05-week5/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.05-week5/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.05-week5/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.06-aws-service-responsibilities/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.06-aws-service-responsibilities/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.06-aws-service-responsibilities/"
+                />
+  </url><url>
+    <loc>/6-sharing-and-feedback/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/6-sharing-and-feedback/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/6-sharing-and-feedback/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.06-week6/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.06-week6/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.06-week6/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.07-cost-estimation/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.07-cost-estimation/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.07-cost-estimation/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.07-week7/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.07-week7/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.07-week7/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.08-architecture-diagram/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.08-architecture-diagram/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.08-architecture-diagram/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.08-week8/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.08-week8/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.08-week8/"
+                />
+  </url><url>
+    <loc>/4-workshop/4.09-validation-and-cleanup/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/4-workshop/4.09-validation-and-cleanup/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/4-workshop/4.09-validation-and-cleanup/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.09-week9/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.09-week9/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.09-week9/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.10-week10/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.10-week10/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.10-week10/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.11-week11/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.11-week11/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.11-week11/"
+                />
+  </url><url>
+    <loc>/1-worklog/1.12-week12/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="/vi/1-worklog/1.12-week12/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/1-worklog/1.12-week12/"
+                />
   </url><url>
     <loc>/categories/</loc>
     <xhtml:link

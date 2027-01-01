@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="description" content="Bilingual AWS migration readiness &amp; feasibility case study for Yori Web App (FCAJ / AWS Study Group)">
+<meta name="author" content="Lê Thái An (GCH230249)">
+
+    <link rel="icon" href="../../images/favicon.png" type="image/png">
+
+    <title>End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3) :: Yori Web App — AWS Migration Case Study</title>
+
+    
+    <link href="../../css/nucleus.css?1798779566" rel="stylesheet">
+    <link href="../../css/fontawesome-all.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/hybrid.css?1798779566" rel="stylesheet">
+    <link href="../../css/featherlight.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/perfect-scrollbar.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1798779566" rel="stylesheet">
+    <link href="../../css/atom-one-dark-reasonable.css?1798779566" rel="stylesheet">
+    <link href="../../css/theme.css?1798779566" rel="stylesheet">
+    <link href="../../css/hugo-theme.css?1798779566" rel="stylesheet">
+    
+    <link href="../../css/theme-workshop.css?1798779566" rel="stylesheet">
+    
+    
+
+    <script src="../../js/jquery-3.3.1.min.js?1798779566"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="../../4-workshop/4.04-workflow-and-runbook/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="../../">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="../../js/lunr.min.js?1798779566"></script>
+<script type="text/javascript" src="../../js/auto-complete.js?1798779566"></script>
+<script type="text/javascript">
+    
+        var baseurl = "";
+    
+</script>
+<script type="text/javascript" src="../../js/search.js?1798779566"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/" title="Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/">
+           <b> 1 </b> Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.01-week1/" title="Week 1 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.01-week1/">
+           <b> 1.01 </b> Week 1 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.02-week2/" title="Week 2 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.02-week2/">
+           <b> 1.02 </b> Week 2 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.03-week3/" title="Week 3 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.03-week3/">
+           <b> 1.03 </b> Week 3 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.04-week4/" title="Week 4 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.04-week4/">
+           <b> 1.04 </b> Week 4 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.05-week5/" title="Week 5 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.05-week5/">
+           <b> 1.05 </b> Week 5 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.06-week6/" title="Week 6 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.06-week6/">
+           <b> 1.06 </b> Week 6 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.07-week7/" title="Week 7 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.07-week7/">
+           <b> 1.07 </b> Week 7 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.08-week8/" title="Week 8 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.08-week8/">
+           <b> 1.08 </b> Week 8 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.09-week9/" title="Week 9 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.09-week9/">
+           <b> 1.09 </b> Week 9 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.10-week10/" title="Week 10 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.10-week10/">
+           <b> 1.10 </b> Week 10 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.11-week11/" title="Week 11 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.11-week11/">
+           <b> 1.11 </b> Week 11 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.12-week12/" title="Week 12 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.12-week12/">
+           <b> 1.12 </b> Week 12 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-proposal/" title="Proposal" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../2-proposal/">
+           <b> 2 </b> Proposal
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-eventparticipated/" title="Events Participated" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../3-eventparticipated/">
+           <b> 3 </b> Events Participated
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/" title="Workshop" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="../../4-workshop/">
+           <b> 4 </b> Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.01-overview/" title="Overview, Prerequisites, Goals &amp; Scope (§2.1, §2.2, §2.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.01-overview/">
+           <b> 4.1 </b> Overview, Prerequisites, Goals &amp; Scope (§2.1, §2.2, §2.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.02-problem-statement/" title="Problem Statement (§1)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.02-problem-statement/">
+           <b> 4.2 </b> Problem Statement (§1)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.03-proposed-solution/" title="Proposed Solution &amp; Target Architecture (§2.1–§2.4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.03-proposed-solution/">
+           <b> 4.3 </b> Proposed Solution &amp; Target Architecture (§2.1–§2.4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.04-workflow-and-runbook/" title="End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="../../4-workshop/4.04-workflow-and-runbook/">
+           <b> 4.4 </b> End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.05-additional-design/" title="Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.05-additional-design/">
+           <b> 4.5 </b> Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.06-aws-service-responsibilities/" title="AWS Service Responsibilities (§5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.06-aws-service-responsibilities/">
+           <b> 4.6 </b> AWS Service Responsibilities (§5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.07-cost-estimation/" title="Cost Estimation (§6)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.07-cost-estimation/">
+           <b> 4.7 </b> Cost Estimation (§6)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.08-architecture-diagram/" title="Architecture Diagram &amp; Draw.io XML (§7)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.08-architecture-diagram/">
+           <b> 4.8 </b> Architecture Diagram &amp; Draw.io XML (§7)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.09-validation-and-cleanup/" title="Validation Checklist &amp; Resource Clean-up (§3.4–§3.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.09-validation-and-cleanup/">
+           <b> 4.9 </b> Validation Checklist &amp; Resource Clean-up (§3.4–§3.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-self-evaluation/" title="Self-Assessment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../5-self-evaluation/">
+           <b> 5 </b> Self-Assessment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-sharing-and-feedback/" title="Sharing and Feedback" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../6-sharing-and-feedback/">
+           <b> 6 </b> Sharing and Feedback
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://aws.amazon.com/blogs"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - FB Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="/4-workshop/4.04-workflow-and-runbook/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="/vi/4-workshop/4.04-workflow-and-runbook/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    <b>Workshop</b> <br>
+    <i>AWS Migration Readiness & Feasibility Assessment: Yori Web App</i> <br>
+</left>
+<left>
+    <br>
+    <b> Last Updated </b> <br>
+    <i><font color=orange>31-12-2026</font></i>
+</left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='../../'>Internship Report — Yori Web App AWS Migration Case Study</a> > <a href='../../4-workshop/'>Workshop</a> > End-to-End Workflow & Migration Runbook (§3.1–§3.3)
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#31-workflow-overview-current-state-to-target-state">3.1 Workflow overview: current state to target state</a></li>
+        <li><a href="#32-phased-migration-roadmap">3.2 Phased migration roadmap</a></li>
+        <li><a href="#33-step-by-step-runbook">3.3 Step-by-step runbook</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="31-workflow-overview-current-state-to-target-state">3.1 Workflow overview: current state to target state</h3>
+<p>The end-to-end workflow describes how Yori Web App moves from the current Firebase-based runtime to the proposed AWS target design. The workflow is organized so that business logic remains stable: controllers/routes stay mostly unchanged, while the data-access layer, runtime configuration, and hosting/infrastructure are migrated in controlled phases.</p>
+<p>The transition has three blocks. <strong>Current state (Firebase):</strong> browser → React/Vite SPA → Node.js/Express + Socket.IO + cron → Firebase Admin SDK → Firestore, with a disk-loaded service-account JSON and local/dev WebSocket/CORS assumptions. <strong>Controlled transition:</strong> prepare a separate migration copy and baseline build/test; design the DynamoDB single-table model from existing model access patterns; replace the Firebase config/model layer with DynamoDB + AWS SDK; move runtime secrets to SSM Parameter Store and use an EC2 IAM Role; host the SPA and API behind Nginx on EC2 with Node.js under PM2; add CloudWatch logs/alarms, budget checks, and a validation checklist; execute functional validation and the clean-up procedure. <strong>Target state (AWS):</strong> browser → HTTPS domain → EC2 (Nginx + React build) → Node.js/Express + Socket.IO + cron (PM2) → IAM Role → DynamoDB / SSM Parameter Store, with CloudWatch logs/metrics/alarms and budget alerts. §3.3 expands each numbered step and §7 draws the target architecture.</p>
+<p><strong>Why the workflow is ordered this way.</strong> Cost guardrails and account safety come before resource creation, the data-layer redesign comes before runtime and hosting changes, and operational verification comes before any cutover decision. For a restaurant with lunch and dinner peaks, keeping the Express + Socket.IO + <code>node-cron</code> runtime intact on one host avoids splitting real-time state across services during migration; the model layer is the only part that must change deeply, so it is isolated first and tested in small groups. The target state therefore preserves the same browser-to-business-flow path while replacing what sits underneath it.</p>
+<h3 id="32-phased-migration-roadmap">3.2 Phased migration roadmap</h3>
+<p>The phases follow technical dependencies and business-risk order, not the AWS service catalogue. Phase 0 protects the working baseline, Phase 1 sets the cost and identity guardrails before any billable resource appears, and Phases 2–3 do the actual code adaptation in the order &ldquo;data first, runtime second&rdquo; so that endpoint behaviour can be compared against the baseline. Phases 4–5 establish the reproducible hosting and HTTPS/WSS path; Phase 6 closes the loop with functional, security, observability, and cost checks plus documented clean-up. For Yori&rsquo;s single-site, owner-led operation (§6.1), this sequence minimises the time spent with a half-migrated system.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Objective</th>
+<th>Key actions</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase 0 — Preparation</strong></td>
+<td>Isolate migration work</td>
+<td>Copy project to a separate workspace; remove local secrets (<code>.env</code>, Firebase service-account JSON) from the copy; verify <code>client</code> build and server startup baseline.</td>
+<td>Clean migration workspace and baseline status.</td>
+</tr>
+<tr>
+<td><strong>Phase 1 — AWS account safety &amp; foundation</strong></td>
+<td>Establish cost/safety guardrails</td>
+<td>Set AWS Budgets ($60/month; warning 50% = $30, critical 80% = $48 per §6.5), confirm <code>eu-central-1</code> (Frankfurt, close to Deggendorf/Bavaria), enable MFA, avoid root access keys, plan least-privilege IAM roles.</td>
+<td>Cost guardrails and account foundation checklist.</td>
+</tr>
+<tr>
+<td><strong>Phase 2 — Data layer redesign</strong></td>
+<td>Replace Firestore with DynamoDB</td>
+<td>Create DynamoDB table <code>yori</code> (<code>PK</code>/<code>SK</code>, on-demand), add GSI1/GSI2; add <code>server/src/config/dynamodb.js</code>; rewrite <code>models/*.js</code>; replace Firestore increment with DynamoDB <code>ADD</code>; seed minimal demo data.</td>
+<td>DynamoDB schema + migrated model layer.</td>
+</tr>
+<tr>
+<td><strong>Phase 3 — App/runtime adaptation</strong></td>
+<td>Make app AWS-ready</td>
+<td>Change Socket.IO client to same-origin; tighten CORS/CSP for production domain; load secrets from SSM; keep cron jobs in-process; keep email as placeholder/simulated when SMTP is unset.</td>
+<td>Application configured for EC2/Nginx/SSM runtime.</td>
+</tr>
+<tr>
+<td><strong>Phase 4 — Infrastructure &amp; deployment runbook</strong></td>
+<td>Define reproducible hosting path</td>
+<td>Launch EC2 <code>t3.medium</code> (Ubuntu 24.04, 30 GB gp3 baseline; <code>t3.small</code> possible for a lighter validation start), Elastic IP, security group (22 from admin IP only, 80 public); attach IAM role; install Node 20/PM2/Nginx/AWS CLI; deploy server + static build; configure Nginx reverse proxy.</td>
+<td>Deployment runbook and infrastructure checklist.</td>
+</tr>
+<tr>
+<td><strong>Phase 5 — DNS/HTTPS &amp; integration</strong></td>
+<td>Restore public access path</td>
+<td>Point domain through Cloudflare/DNS to EC2 entry (tunnel or DNS record as planned option); verify SPA, <code>/api</code>, and <code>/socket.io</code> WebSocket upgrade through Nginx/HTTPS.</td>
+<td>Reachable HTTPS endpoint design and integration checks.</td>
+</tr>
+<tr>
+<td><strong>Phase 6 — Validation &amp; operations</strong></td>
+<td>Verify business flows and operability</td>
+<td>Run functional, security, logging/metrics, and cost checks; confirm PM2 startup, cron logs, DynamoDB data, CloudWatch alarms/budget alerts; execute clean-up procedure after test window.</td>
+<td>Validation report and clean-up evidence checklist.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the roadmap as a case study.</strong> Phase 2 carries the highest technical risk because roughly 19 Firestore model files encode Firestore-specific queries, increments, and relationships; doing it in an isolated copy with per-model smoke tests keeps a bad query from propagating into controllers. Phase 1 is intentionally cheap but decisive: a $60/month budget with $30/$48 alerts (§6.5) makes an orphaned test instance visible within days instead of at month-end, which matters for a small restaurant evaluating AWS feasibility. By the time Phase 6 runs, every row of the validation checklist (§3.4) maps back to a phase output, so the reviewer can trace how each deliverable was produced.</p>
+<h3 id="33-step-by-step-runbook">3.3 Step-by-step runbook</h3>
+<h4 id="a-preparation-and-baseline">A. Preparation and baseline</h4>
+<p>The first group establishes a clean comparison point: a separate workspace without local secrets, plus a verified <code>client</code> build and server boot. Changing code before recording this baseline would make it impossible to tell a migration regression from a pre-existing issue.</p>
+<ol>
+<li>
+<p><strong>Create migration workspace</strong></p>
+<ul>
+<li>Copy <code>Yori Web App</code> to a separate migration folder (keep original unchanged).</li>
+<li>Remove <code>.env</code> and Firebase service-account JSON from the copy.</li>
+<li>Record baseline: <code>npm install</code>, <code>npm run build</code> in <code>client/</code>, server starts locally.</li>
+</ul>
+</li>
+<li>
+<p><strong>Codebase adaptation points (from assessment)</strong></p>
+<ul>
+<li><code>client/src/services/api.js</code>: keep relative API base (<code>''</code>) for same-origin Nginx proxy.</li>
+<li><code>client/src/context/SocketContext.jsx</code>: replace hardcoded <code>http://localhost:3001</code> Socket.IO URL with same-origin connection.</li>
+<li><code>server/src/index.js</code>: tighten CORS to allowed domain(s); update CSP/connect-src for HTTPS/WSS same-origin usage.</li>
+<li><code>server/src/config/firebase.js</code>: replace with <code>server/src/config/dynamodb.js</code> (AWS SDK v3 DynamoDB client/document client).</li>
+<li><code>server/src/models/*.js</code>: rewrite Firestore calls to DynamoDB helper methods; keep model method signatures stable for controllers.</li>
+<li><code>server/src/utils/bookingReminderScheduler.js</code>, <code>dataRetentionScheduler.js</code>: keep <code>node-cron</code> in-process on the single EC2 instance.</li>
+<li><code>server/src/utils/emailService.js</code>: keep SMTP unset for placeholder/simulated mode during validation; configure real SMTP/SES in production as an operational enhancement.</li>
+</ul>
+</li>
+</ol>
+<h4 id="b-data-migration-design-and-implementation">B. Data migration design and implementation</h4>
+<p>This is the core of the assessment. Steps 3–6 translate the Firestore access patterns actually used by the controllers into <code>PK</code>/<code>SK</code> items and two GSIs, then migrate models incrementally and seed only enough data to exercise the UI. Keeping model method signatures stable is what allows the restaurant&rsquo;s booking, table, order, and payment flows to remain intact during the transition.</p>
+<ol start="3">
+<li>
+<p><strong>Design DynamoDB single-table schema</strong></p>
+<ul>
+<li>Table: <code>yori</code>, on-demand billing, primary key <code>PK</code> (S), <code>SK</code> (S).</li>
+<li>GSI1: <code>GSI1PK</code> / <code>GSI1SK</code> for entity relationships (restaurant/user/booking/order lookups).</li>
+<li>GSI2: <code>GSI2PK</code> / <code>GSI2SK</code> for type/date listings.</li>
+<li>Common attributes: <code>entityType</code>, <code>createdAt</code>, <code>updatedAt</code>, plus flattened business fields.</li>
+</ul>
+</li>
+<li>
+<p><strong>Map Firestore access patterns</strong></p>
+<ul>
+<li>By restaurant: restaurants/tables/bookings/orders/menu items/hours/config.</li>
+<li>By relation: <code>restaurantId</code>, <code>orderId</code>, <code>bookingId</code>, <code>tableId</code>, <code>email</code>, <code>role</code>, <code>ownerId</code>.</li>
+<li>Composite filters: <code>restaurantId + status</code>, <code>restaurantId + date</code>, <code>bookingId + tableId</code>, <code>orderId + splitGroup</code>.</li>
+<li>List/sort: <code>createdAt</code> desc for logs/conversations/announcements; date-range checks for reminders/reports.</li>
+<li>Counter update: replace Firestore <code>FieldValue.increment(1)</code> with DynamoDB <code>ADD</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Implement model-layer migration</strong></p>
+<ul>
+<li>Add shared DynamoDB helper (<code>get</code>, <code>put</code>, <code>update</code>, <code>delete</code>, <code>queryBy</code>, <code>scanByType</code>, <code>batchDelete</code> as needed).</li>
+<li>Migrate models one by one (Users, Restaurants, Tables, Bookings, BookingTables, MenuItems, Orders, OrderItems, Payments, etc.).</li>
+<li>Keep controllers unchanged where possible; run quick endpoint smoke tests after each model group.</li>
+</ul>
+</li>
+<li>
+<p><strong>Seed minimal demo data</strong></p>
+<ul>
+<li>Create 1 restaurant, 1 admin/manager user, tables, menu items, and sample booking/order records.</li>
+<li>Verify IDs and relationships used by UI flows.</li>
+</ul>
+</li>
+</ol>
+<h4 id="c-aws-infrastructure-and-deployment">C. AWS infrastructure and deployment</h4>
+<p>Steps 7–11 define a reproducible hosting path rather than ad-hoc manual clicks: one EC2 host with a fixed identity role, runtime configuration externalised to SSM, Nginx as the single public entry point, and same-origin HTTPS/WSS so the existing client and real-time code need only minimal edits.</p>
+<ol start="7">
+<li>
+<p><strong>Provision AWS resources</strong></p>
+<ul>
+<li>EC2: Ubuntu 24.04 LTS, <code>t3.medium</code> baseline (30 GB gp3; <code>t3.small</code> possible for a lighter validation start), <code>eu-central-1</code> (Frankfurt).</li>
+<li>Networking: Elastic IP; Security Group inbound <code>22</code> (admin IP only), <code>80</code> (public), outbound allow required traffic.</li>
+<li>IAM: EC2 instance role <code>YoriEC2Role</code> with least-privilege DynamoDB access to <code>yori</code> (+ GSIs) and SSM read for <code>/yori/prod/*</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Store runtime configuration</strong></p>
+<ul>
+<li>SSM Parameter Store SecureString: <code>/yori/prod/JWT_SECRET</code> (and placeholder AI/SMTP-related keys only if required).</li>
+<li>Do not store secrets in source code, <code>.env</code> committed files, or client bundle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Deploy backend</strong></p>
+<ul>
+<li>Install Node 20, PM2, Nginx, AWS CLI on EC2.</li>
+<li>Pull/copy server code, install production dependencies, load SSM parameters at startup.</li>
+<li>Start server with PM2; enable startup on reboot (<code>pm2 startup</code> + <code>pm2 save</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Deploy frontend and Nginx reverse proxy</strong></p>
+<ul>
+<li>Build React app (<code>npm run build</code>) and upload <code>client/dist</code> to <code>/var/www/yori-client/dist</code>.</li>
+<li>Nginx: serve SPA static files; proxy <code>/api/</code> and <code>/socket.io/</code> to <code>127.0.0.1:3001</code>; include WebSocket upgrade headers; SPA fallback to <code>index.html</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS/HTTPS path</strong></p>
+<ul>
+<li>Use Cloudflare/DNS entry to route the domain to EC2 origin (planned tunnel or DNS A/record option).</li>
+<li>Confirm HTTPS reaches Nginx and Socket.IO connects over WSS/same-origin path.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Why the HTTPS/WSS path matters here.</strong> The current client hardcodes <code>io('http://localhost:3001')</code> and the server still carries local CORS/WebSocket assumptions. Nginx same-origin proxying removes that hardcoding from the client and lets Socket.IO upgrade over the same domain as the page, so staff browsers do not hit mixed-content or cross-origin blocks. Tightening CORS/CSP at the same time protects staff sessions and customer booking data without adding a new AWS service.</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="../../4-workshop/4.03-proposed-solution/" title="Proposed Solution &amp; Target Architecture (§2.1–§2.4)"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="../../4-workshop/4.05-additional-design/" title="Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="../../js/clipboard.min.js?1798779566"></script>
+    <script src="../../js/perfect-scrollbar.min.js?1798779566"></script>
+    <script src="../../js/perfect-scrollbar.jquery.min.js?1798779566"></script>
+    <script src="../../js/jquery.sticky.js?1798779566"></script>
+    <script src="../../js/featherlight.min.js?1798779566"></script>
+    <script src="../../js/highlight.pack.js?1798779566"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="../../js/modernizr.custom-3.6.0.js?1798779566"></script>
+    <script src="../../js/learn.js?1798779566"></script>
+    <script src="../../js/hugo-learn.js?1798779566"></script>
+
+    <link href="../../mermaid/mermaid.css?1798779566" rel="stylesheet" />
+    <script src="../../mermaid/mermaid.js?1798779566"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

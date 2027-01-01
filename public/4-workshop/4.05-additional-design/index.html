@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.99.1" />
+    <meta name="description" content="Bilingual AWS migration readiness &amp; feasibility case study for Yori Web App (FCAJ / AWS Study Group)">
+<meta name="author" content="Lê Thái An (GCH230249)">
+
+    <link rel="icon" href="../../images/favicon.png" type="image/png">
+
+    <title>Additional Design: Security, Monitoring, Scaling &amp; Risks (§4) :: Yori Web App — AWS Migration Case Study</title>
+
+    
+    <link href="../../css/nucleus.css?1798779566" rel="stylesheet">
+    <link href="../../css/fontawesome-all.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/hybrid.css?1798779566" rel="stylesheet">
+    <link href="../../css/featherlight.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/perfect-scrollbar.min.css?1798779566" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1798779566" rel="stylesheet">
+    <link href="../../css/atom-one-dark-reasonable.css?1798779566" rel="stylesheet">
+    <link href="../../css/theme.css?1798779566" rel="stylesheet">
+    <link href="../../css/hugo-theme.css?1798779566" rel="stylesheet">
+    
+    <link href="../../css/theme-workshop.css?1798779566" rel="stylesheet">
+    
+    
+
+    <script src="../../js/jquery-3.3.1.min.js?1798779566"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="../../4-workshop/4.05-additional-design/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="../../">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="../../js/lunr.min.js?1798779566"></script>
+<script type="text/javascript" src="../../js/auto-complete.js?1798779566"></script>
+<script type="text/javascript">
+    
+        var baseurl = "";
+    
+</script>
+<script type="text/javascript" src="../../js/search.js?1798779566"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/" title="Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/">
+           <b> 1 </b> Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.01-week1/" title="Week 1 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.01-week1/">
+           <b> 1.01 </b> Week 1 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.02-week2/" title="Week 2 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.02-week2/">
+           <b> 1.02 </b> Week 2 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.03-week3/" title="Week 3 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.03-week3/">
+           <b> 1.03 </b> Week 3 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.04-week4/" title="Week 4 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.04-week4/">
+           <b> 1.04 </b> Week 4 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.05-week5/" title="Week 5 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.05-week5/">
+           <b> 1.05 </b> Week 5 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.06-week6/" title="Week 6 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.06-week6/">
+           <b> 1.06 </b> Week 6 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.07-week7/" title="Week 7 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.07-week7/">
+           <b> 1.07 </b> Week 7 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.08-week8/" title="Week 8 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.08-week8/">
+           <b> 1.08 </b> Week 8 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.09-week9/" title="Week 9 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.09-week9/">
+           <b> 1.09 </b> Week 9 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.10-week10/" title="Week 10 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.10-week10/">
+           <b> 1.10 </b> Week 10 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.11-week11/" title="Week 11 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.11-week11/">
+           <b> 1.11 </b> Week 11 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-worklog/1.12-week12/" title="Week 12 Worklog" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../1-worklog/1.12-week12/">
+           <b> 1.12 </b> Week 12 Worklog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-proposal/" title="Proposal" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../2-proposal/">
+           <b> 2 </b> Proposal
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-eventparticipated/" title="Events Participated" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../3-eventparticipated/">
+           <b> 3 </b> Events Participated
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/" title="Workshop" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="../../4-workshop/">
+           <b> 4 </b> Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.01-overview/" title="Overview, Prerequisites, Goals &amp; Scope (§2.1, §2.2, §2.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.01-overview/">
+           <b> 4.1 </b> Overview, Prerequisites, Goals &amp; Scope (§2.1, §2.2, §2.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.02-problem-statement/" title="Problem Statement (§1)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.02-problem-statement/">
+           <b> 4.2 </b> Problem Statement (§1)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.03-proposed-solution/" title="Proposed Solution &amp; Target Architecture (§2.1–§2.4)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.03-proposed-solution/">
+           <b> 4.3 </b> Proposed Solution &amp; Target Architecture (§2.1–§2.4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.04-workflow-and-runbook/" title="End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.04-workflow-and-runbook/">
+           <b> 4.4 </b> End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.05-additional-design/" title="Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="../../4-workshop/4.05-additional-design/">
+           <b> 4.5 </b> Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.06-aws-service-responsibilities/" title="AWS Service Responsibilities (§5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.06-aws-service-responsibilities/">
+           <b> 4.6 </b> AWS Service Responsibilities (§5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.07-cost-estimation/" title="Cost Estimation (§6)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.07-cost-estimation/">
+           <b> 4.7 </b> Cost Estimation (§6)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.08-architecture-diagram/" title="Architecture Diagram &amp; Draw.io XML (§7)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.08-architecture-diagram/">
+           <b> 4.8 </b> Architecture Diagram &amp; Draw.io XML (§7)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-workshop/4.09-validation-and-cleanup/" title="Validation Checklist &amp; Resource Clean-up (§3.4–§3.5)" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../4-workshop/4.09-validation-and-cleanup/">
+           <b> 4.9 </b> Validation Checklist &amp; Resource Clean-up (§3.4–§3.5)
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-self-evaluation/" title="Self-Assessment" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../5-self-evaluation/">
+           <b> 5 </b> Self-Assessment
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-sharing-and-feedback/" title="Sharing and Feedback" class="dd-item 
+        
+        
+        
+        ">
+      <a href="../../6-sharing-and-feedback/">
+           <b> 6 </b> Sharing and Feedback
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://aws.amazon.com/blogs"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - FB Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="/4-workshop/4.05-additional-design/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="/vi/4-workshop/4.05-additional-design/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    <b>Workshop</b> <br>
+    <i>AWS Migration Readiness & Feasibility Assessment: Yori Web App</i> <br>
+</left>
+<left>
+    <br>
+    <b> Last Updated </b> <br>
+    <i><font color=orange>31-12-2026</font></i>
+</left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='../../'>Internship Report — Yori Web App AWS Migration Case Study</a> > <a href='../../4-workshop/'>Workshop</a> > Additional Design: Security, Monitoring, Scaling & Risks (§4)
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#41-security-and-iam-least-privilege-design">4.1 Security and IAM least-privilege design</a></li>
+        <li><a href="#42-monitoring-logging-metrics-and-alerts">4.2 Monitoring, logging, metrics, and alerts</a></li>
+        <li><a href="#43-scaling-and-production-scale-changes">4.3 Scaling and production-scale changes</a></li>
+        <li><a href="#44-risks-and-mitigations">4.4 Risks and mitigations</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Additional Design: Security, Monitoring, Scaling &amp; Risks (§4)
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="41-security-and-iam-least-privilege-design">4.1 Security and IAM least-privilege design</h3>
+<p>The target design applies defense-in-depth controls across identity, network, application, and data layers. The primary trigger is concrete: the current local setup loads a Firebase service-account JSON file from disk (<code>server/src/config/firebase.js</code>), which is the kind of long-lived credential that should not exist on a production host. Least-privilege IAM and SSM Parameter Store replace that file with a short-lived, scoped instance identity and centrally managed secrets, while the existing JWT/RBAC/Helmet controls in the application continue to protect user-level access. Identity, network, application, and data controls therefore address different threats instead of duplicating one another.</p>
+<ul>
+<li><strong>No hard-coded secrets:</strong> No AWS keys, database credentials, or JWT secrets are stored in source code, Git history, or the frontend bundle. Runtime secrets are stored in <strong>AWS Systems Manager Parameter Store</strong> (SecureString) under a scoped path such as <code>/yori/prod/*</code>.</li>
+<li><strong>IAM role for EC2 (no static access keys):</strong> The EC2 instance uses an attached IAM instance profile (<code>YoriEC2Role</code>) to access DynamoDB and read SSM parameters. No long-term access key is placed on the server.</li>
+<li><strong>Least-privilege permissions:</strong> The role grants only required actions on required resources (specific DynamoDB table/index ARNs and specific SSM parameter path). It does not use <code>*</code> admin permissions.</li>
+<li><strong>Network controls:</strong> Security Group allows inbound <code>22</code> only from the administrator IP, <code>80/443</code> only as required for web traffic, and denies other inbound traffic. Nginx exposes only the web entry point; Node.js listens on localhost (<code>127.0.0.1:3001</code>).</li>
+<li><strong>Application controls:</strong> JWT authentication, role-based authorization (OWNER/MANAGER/STAFF/CUSTOMER), Helmet headers, rate limiting, input validation, CORS restricted to allowed domain(s), and HTTPS/WSS in production.</li>
+<li><strong>Data protection:</strong> DynamoDB encryption at rest (AWS-managed key by default; KMS CMK optional), TLS in transit, minimal PII handling, and operational alignment with GDPR practices already present in the app (consent/retention/erasure workflows).</li>
+</ul>
+<p><strong>Reading the representative policy.</strong> The policy below is illustrative rather than deployed. <code>DynamoDBYoriTableOnly</code> limits data actions to the single <code>yori</code> table and its indexes in <code>eu-central-1</code>, so a compromised process cannot read or write unrelated tables; <code>ReadYoriProdParametersOnly</code> restricts SSM reads to <code>/yori/prod/*</code>; and <code>DecryptSsmSecureStringIfNeeded</code> adds the <code>kms:ViaService</code> condition so KMS decrypt is allowed only when requested through SSM in the same region. <code>&lt;ACCOUNT_ID&gt;</code> and <code>&lt;KMS_KEY_ID&gt;</code> are placeholders to be substituted at provisioning time.</p>
+<p><strong>Representative least-privilege IAM policy (illustrative):</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;DynamoDBYoriTableOnly&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:GetItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:PutItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:UpdateItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:DeleteItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:Query&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:BatchGetItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:BatchWriteItem&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dynamodb:DescribeTable&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:dynamodb:eu-central-1:&lt;ACCOUNT_ID&gt;:table/yori&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;arn:aws:dynamodb:eu-central-1:&lt;ACCOUNT_ID&gt;:table/yori/index/*&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;ReadYoriProdParametersOnly&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ssm:GetParameter&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ssm:GetParameters&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ssm:GetParametersByPath&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:ssm:eu-central-1:&lt;ACCOUNT_ID&gt;:parameter/yori/prod/*&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;DecryptSsmSecureStringIfNeeded&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Action&#34;</span>: [<span style="color:#e6db74">&#34;kms:Decrypt&#34;</span>],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:kms:eu-central-1:&lt;ACCOUNT_ID&gt;:key/&lt;KMS_KEY_ID&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Condition&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;StringEquals&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kms:ViaService&#34;</span>: <span style="color:#e6db74">&#34;ssm.eu-central-1.amazonaws.com&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="42-monitoring-logging-metrics-and-alerts">4.2 Monitoring, logging, metrics, and alerts</h3>
+<p>Monitoring signals are chosen around what actually breaks restaurant service: an unresponsive instance or failed health check stops reservations, DynamoDB throttling interrupts bookings/orders during meal peaks, missing application logs hide payment or scheduler failures, and cost drift turns a low-cost design into an unexpected bill. CloudWatch covers the technical signals, while AWS Budgets covers the financial signal using the same thresholds derived in §6.5 ($60/month, warning $30, critical $48). CloudTrail and Synthetics are noted as account-level/optional additions at scale rather than baseline requirements for one EC2 host.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Signal</th>
+<th>Tool</th>
+<th>Alert / action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infrastructure</td>
+<td>CPU utilization, instance status checks, disk/network baseline</td>
+<td>CloudWatch Metrics / EC2 status checks</td>
+<td>Alarm when CPU high sustained or status check fails; investigate/scale/restart.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Nginx access/error logs, Node.js/PM2 app logs, cron job logs</td>
+<td>CloudWatch Logs (agent)</td>
+<td>Alarm on error-rate patterns / missing logs; use logs for incident diagnosis.</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>HTTP health endpoint (<code>/</code> or <code>/api/health</code>), login/API smoke check</td>
+<td>CloudWatch Synthetics canary or external uptime check (optional)</td>
+<td>Alarm on failed health checks; trigger restart/runbook.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>DynamoDB throttled requests, read/write capacity/latency, system errors</td>
+<td>CloudWatch Metrics (DynamoDB)</td>
+<td>Alarm on throttling/system errors; review access patterns/capacity mode.</td>
+</tr>
+<tr>
+<td>Security/ops</td>
+<td>Unauthorized API spikes, SSH access pattern, config changes</td>
+<td>CloudWatch Logs + CloudTrail (account-level)</td>
+<td>Investigate abnormal access; rotate secrets if needed.</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Estimated charges, service spend</td>
+<td>AWS Budgets + Cost Explorer</td>
+<td>Warning/critical budget alerts (thresholds set to sized estimate); review or clean up resources.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Operational logging/alert rules (minimum):</strong></p>
+<ul>
+<li>Log application startup, auth failures, booking/order write errors, scheduler runs, and email-simulation outcomes.</li>
+<li>Do not log secrets, JWT tokens, passwords, or full sensitive personal data.</li>
+<li>Create at least: EC2 CPU/status alarm, DynamoDB throttling/error alarm, and AWS Budget alerts.</li>
+</ul>
+<p>These rules reflect both operations and privacy: during a busy service, a missing cron or email-simulation log can mean guests do not receive reminders, while logging customer PII or JWT tokens to CloudWatch would create a new data-retention problem alongside the GDPR workflows the application already implements.</p>
+<p>| &mdash;&mdash;&mdash;&mdash;&mdash;- | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash; | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash; | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash; |</p>
+<h3 id="43-scaling-and-production-scale-changes">4.3 Scaling and production-scale changes</h3>
+<p>The proposed design starts simple because the verified business is one owner-led Deggendorf site (§6.1), but it includes a clear scale path triggered by observable signals rather than by assumption. Sustained CPU pressure or peak-hour availability risk triggers ALB/ASG and multi-AZ; growing static/menu assets triggers S3 + CloudFront; repeated cron failures or independent scheduling needs trigger EventBridge + Lambda. Keeping PITR enabled already at baseline protects booking, order, and payment records from accidental deletion, while restore drills and capacity tuning belong to the production-scale column.</p>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Baseline (working small deployment)</th>
+<th>Production-scale change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute</td>
+<td>1 EC2 instance, right-sized (e.g., t3.small/medium class based on load)</td>
+<td>Move to Auto Scaling Group + Application Load Balancer; separate web/api tiers if needed.</td>
+</tr>
+<tr>
+<td>Process/runtime</td>
+<td>Node.js + PM2 + cron on one instance</td>
+<td>Split scheduled jobs to EventBridge + Lambda/worker service for independent scaling and reliability.</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>DynamoDB on-demand, single-table <code>yori</code>, PITR enabled at baseline (§6.2)</td>
+<td>Keep on-demand for variable traffic or switch to provisioned+autoscaling for predictable load; add restore drills and longer backup retention.</td>
+</tr>
+<tr>
+<td>Static delivery</td>
+<td>Nginx serves React build on EC2</td>
+<td>Move static assets to S3 + CloudFront for CDN caching and lower EC2 load.</td>
+</tr>
+<tr>
+<td>Networking/security</td>
+<td>Single SG, SSH restricted, HTTPS via Cloudflare/Nginx</td>
+<td>VPC private subnets for app/data endpoints, ALB public entry, WAF, tighter egress, SSM Session Manager instead of SSH.</td>
+</tr>
+<tr>
+<td>Secrets/config</td>
+<td>SSM Parameter Store SecureString</td>
+<td>Add rotation process and KMS CMK policy separation for production secrets.</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Basic CloudWatch logs/metrics/alarms</td>
+<td>Central dashboards, structured JSON logs, tracing, alert routing (SNS/email/on-call).</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Single-region, manual runbook, PITR enabled</td>
+<td>Multi-AZ/HA patterns, scheduled restore drills, CI/CD deployment pipeline, blue/green or rolling releases.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why scale is a path, not the baseline.</strong> For a single restaurant, adding ALB/ASG, private subnets, WAF, and CI/CD on day one would increase both cost and failure surface without solving a current problem. The table instead states what signal justifies each change, so the same architecture can serve the verified single-site operation now and a second location later using the existing <code>restaurants</code> entity and restaurant-scoped Socket.IO rooms. Moving static assets (including any future digitised version of the public <code>Speisekarte</code> PDF) to S3 + CloudFront specifically reduces load on the single EC2 host without changing the API.</p>
+<p>| &mdash;&mdash;&mdash;&mdash;&mdash;- | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash; | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;- |</p>
+<h3 id="44-risks-and-mitigations">4.4 Risks and mitigations</h3>
+<p>Risks are ordered by how directly they affect a live dining service: anything that breaks bookings, orders, or staff real-time coordination during lunch/dinner ranks above back-office concerns. The first two rows therefore receive concrete code-level mitigations in §3.3 and explicit checks in §3.4, while secret leakage, cost drift, and single-instance failure are controlled by guardrails established before any resource is provisioned (§3.2 Phase 1, §4.1, §6.5). Documenting both impact and mitigation makes the feasibility judgement transparent rather than optimistic.</p>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firestore-to-DynamoDB access pattern mismatch</td>
+<td>Broken queries/business flows</td>
+<td>Model-by-model migration, access-pattern mapping, smoke tests after each model group.</td>
+</tr>
+<tr>
+<td>WebSocket/proxy misconfiguration</td>
+<td>Real-time updates fail</td>
+<td>Nginx upgrade headers, same-origin Socket.IO, staged integration test.</td>
+</tr>
+<tr>
+<td>Secret leakage</td>
+<td>Security incident</td>
+<td>SSM SecureString, IAM role, no secrets in repo/client, restricted SSH.</td>
+</tr>
+<tr>
+<td>Cost drift</td>
+<td>Unexpected spend</td>
+<td>AWS Budgets alerts, right-sized resources, stop/clean-up non-production resources.</td>
+</tr>
+<tr>
+<td>Single-instance failure</td>
+<td>Service downtime</td>
+<td>PM2 restart, PITR backups, documented scale path to ALB/ASG/Multi-AZ.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the risk table.</strong> The top row is a data-translation risk, not an AWS service risk: Firestore&rsquo;s document queries and <code>increment</code> calls do not map one-to-one onto DynamoDB, so model-by-model migration with smoke tests is the only safe mitigation. The second row arises from the specific local <code>http://localhost:3001</code> Socket.IO assumption in the client; same-origin Nginx proxying plus staged integration testing addresses it directly. The remaining three risks are operational and are kept small by design choices already costed in §6: IAM/SSM for credentials, AWS Budgets plus clean-up for spend, and PM2/PITR plus a documented ALB/ASG path for availability.</p>
+<p>| &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;- | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&ndash; | &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash; |</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="../../4-workshop/4.04-workflow-and-runbook/" title="End-to-End Workflow &amp; Migration Runbook (§3.1–§3.3)"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="../../4-workshop/4.06-aws-service-responsibilities/" title="AWS Service Responsibilities (§5)" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="../../js/clipboard.min.js?1798779566"></script>
+    <script src="../../js/perfect-scrollbar.min.js?1798779566"></script>
+    <script src="../../js/perfect-scrollbar.jquery.min.js?1798779566"></script>
+    <script src="../../js/jquery.sticky.js?1798779566"></script>
+    <script src="../../js/featherlight.min.js?1798779566"></script>
+    <script src="../../js/highlight.pack.js?1798779566"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="../../js/modernizr.custom-3.6.0.js?1798779566"></script>
+    <script src="../../js/learn.js?1798779566"></script>
+    <script src="../../js/hugo-learn.js?1798779566"></script>
+
+    <link href="../../mermaid/mermaid.css?1798779566" rel="stylesheet" />
+    <script src="../../mermaid/mermaid.js?1798779566"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>
